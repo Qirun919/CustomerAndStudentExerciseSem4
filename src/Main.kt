@@ -2,12 +2,18 @@ package com.example.crm.app
 
 import com.example.crm.customer.model.Customer
 import com.example.crm.customer.model.CustomerStatus
+import com.example.crm.customer.model.LostCustomer
 import com.example.crm.customer.repository.InMemoryPremiumCustomerRepository
+import com.example.crm.customer.repository.InMemoryLostCustomerRepository
 import com.example.crm.customer.service.CustomerServiceImpl
 import com.example.crm.customer.service.PremiumCustomerServiceImpl
+import com.example.crm.customer.service.LostCustomerServiceImpl
 import com.example.crm.customer.usecase.CreateCustomerUseCase
+import com.example.crm.customer.usecase.CreateLostCustomerUseCase
 import com.example.crm.customer.usecase.FindCustomerByIdUseCase
+import com.example.crm.customer.usecase.FindLostCustomerByIdUseCase
 import com.example.crm.customer.usecase.ListCustomersUseCase
+import com.example.crm.customer.usecase.ListLostCustomersUseCase
 import com.example.crm.customer.usecase.ListActiveCustomersUseCase
 import com.example.crm.lead.model.Lead
 import com.example.crm.lead.model.LeadStatus
@@ -21,10 +27,15 @@ import java.time.LocalDateTime
 
 fun main() {
     val customerRepository = InMemoryPremiumCustomerRepository()
+    val lostCustomerRepository = InMemoryLostCustomerRepository()
     val customerService = PremiumCustomerServiceImpl(customerRepository)
+    val lostCustomerService = LostCustomerServiceImpl(lostCustomerRepository, customerRepository)
     val createCustomerUseCase = CreateCustomerUseCase(customerService)
+    val createLostCustomerUseCase = CreateLostCustomerUseCase(lostCustomerService)
     val findCustomerByIdUseCase = FindCustomerByIdUseCase(customerService)
+    val findLostCustomerByIdUseCase = FindLostCustomerByIdUseCase(lostCustomerService)
     val listCustomersUseCase = ListCustomersUseCase(customerService)
+    val listLostCustomersUseCase = ListLostCustomersUseCase(lostCustomerService)
     val listActiveCustomersUseCase = ListActiveCustomersUseCase(customerService)
 
     val leadRepository = InMemoryLeadRepository()
@@ -33,6 +44,22 @@ fun main() {
     val assignLeadUseCase = AssignLeadUseCase(leadService)
     val convertLeadToCustomerUseCase = ConvertLeadToCustomerUseCase(leadService)
     val listLeadsUseCase = ListLeadsUseCase(leadService)
+
+    // Lost
+//    val lost1 = LostCustomer(
+//        id = "1",
+//        lostReason= "String",
+//        lostDate= LocalDateTime.now(),
+//        note= "String"
+//    )
+//    val createdLost1 = createLostCustomerUseCase.execute(lost1)
+//    println("Created lost 1: $createdLost1")
+//
+//
+//    val lostCustomers = listLostCustomersUseCase.execute()
+//    print(lostCustomers)
+
+
 
     // Create 3 leads
     val lead1 = Lead(

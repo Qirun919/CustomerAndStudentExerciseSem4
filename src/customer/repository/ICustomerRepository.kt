@@ -9,3 +9,5 @@ interface ICustomerRepository {
     fun findAll(): List<Customer>
     fun findAllActive(): List<Customer>
 }
+
+
